@@ -8,12 +8,20 @@ import {
   Text,
   useFilter
 } from 'react-aria-components';
-import {classNames} from '@adobe/react-spectrum/private/utils/classNames';
 import styles from './autocomplete.css';
 
 interface AutocompleteItem {
   id: string;
   name: string;
+}
+
+function classNames(baseClassName: string, conditionalClassNames: Record<string, boolean>) {
+  return [
+    baseClassName,
+    ...Object.entries(conditionalClassNames)
+      .filter(([, isActive]) => isActive)
+      .map(([className]) => className)
+  ].join(' ');
 }
 
 let items: AutocompleteItem[] = [
@@ -40,7 +48,7 @@ export function AutocompleteExample() {
             <MenuItem
               id={item.id}
               className={({isFocused, isSelected, isOpen}) =>
-                classNames(styles, 'item', {
+                classNames(styles.item, {
                   focused: isFocused,
                   selected: isSelected,
                   open: isOpen
