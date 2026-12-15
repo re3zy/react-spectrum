@@ -8,12 +8,28 @@ import {
   Text,
   useFilter
 } from 'react-aria-components';
-import {classNames} from '@adobe/react-spectrum/private/utils/classNames';
 import styles from './autocomplete.css';
 
 interface AutocompleteItem {
   id: string;
   name: string;
+}
+
+function classNames(
+  styles: Record<string, string> | undefined,
+  ...classes: (string | Record<string, boolean>)[]
+): string {
+  return classes
+    .flatMap(className => {
+      if (typeof className === 'string') {
+        return styles?.[className] ?? className;
+      }
+
+      return Object.entries(className)
+        .filter(([, value]) => value)
+        .map(([key]) => styles?.[key] ?? key);
+    })
+    .join(' ');
 }
 
 let items: AutocompleteItem[] = [
